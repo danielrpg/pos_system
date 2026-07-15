@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    ArticuloView.fxml – Módulo de gestión de artículos.
+
+    Layout:
+    ┌───────────────────────────────────────────────────────────────┐
+    │  TOOLBAR: [Buscar____________] [Nuevo] [Guardar] [Eliminar]   │
+    ├────────────────────────────────────┬──────────────────────────┤
+    │                                    │  FORMULARIO DE DETALLE   │
+    │    TableView de Artículos          │  Código:  [__________]   │
+    │    (Código | Nombre | Precio | ...) │  Nombre:  [__________]   │
+    │                                    │  Precio:  [__________]   │
+    │                                    │  Stock:   [__________]   │
+    │                                    │  Desc:    [__________]   │
+    │                                    │  Estado:  [✔ Activo  ]   │
+    ├────────────────────────────────────┴──────────────────────────┤
+    │  STATUS BAR: [mensaje…]                    [● loading]        │
+    └───────────────────────────────────────────────────────────────┘
+
+    Controlador: com.tubase.ventasapp.view.ArticuloViewController
+-->
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tubase.ventasapp.view.ArticuloViewController"
+      styleClass="module-root"
+      spacing="0">
+
+    <!-- ══════════════════════════════════════════════════ TOOLBAR -->
+    <HBox styleClass="module-toolbar" alignment="CENTER_LEFT" spacing="10">
+        <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+
+        <!-- Título del módulo -->
+        <Label text="📦 Gestión de Artículos" styleClass="module-title"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- Búsqueda -->
+        <TextField fx:id="txtBuscar"
+                   promptText="🔍  Buscar artículo…"
+                   styleClass="search-field"
+                   prefWidth="220"/>
+
+        <Separator orientation="VERTICAL"/>
+
+        <!-- Acciones principales -->
+        <Button fx:id="btnNuevo"    text="＋ Nuevo"    styleClass="btn-primary"   onAction="#onNuevo"/>
+        <Button fx:id="btnGuardar"  text="💾 Guardar"  styleClass="btn-success"   onAction="#onGuardar"/>
+        <Button fx:id="btnEliminar" text="🗑 Eliminar" styleClass="btn-danger"    onAction="#onEliminar"/>
+        <Button fx:id="btnCancelar" text="✖ Cancelar" styleClass="btn-secondary" onAction="#onCancelar"/>
+        <Button text="↻ Refrescar" styleClass="btn-outline" onAction="#onRefrescar"/>
+    </HBox>
+
+    <!-- ════════════════════════════════════════ CONTENIDO PRINCIPAL -->
+    <SplitPane VBox.vgrow="ALWAYS" dividerPositions="0.62" styleClass="main-split">
+
+        <!-- ── Panel izquierdo: Tabla ────────────────────────────── -->
+        <VBox styleClass="table-panel">
+            <TableView fx:id="tablaArticulos" VBox.vgrow="ALWAYS"
+                       styleClass="data-table">
+                <columns>
+                    <TableColumn fx:id="colCodigo"  text="Código"       prefWidth="110" minWidth="80"/>
+                    <TableColumn fx:id="colNombre"  text="Nombre"       prefWidth="240" minWidth="150"/>
+                    <TableColumn fx:id="colPrecio"  text="Precio Venta" prefWidth="120" minWidth="90" style="-fx-alignment: CENTER-RIGHT;"/>
+                    <TableColumn fx:id="colStock"   text="Stock"        prefWidth="80"  minWidth="60" style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="colEstado"  text="Estado"       prefWidth="100" minWidth="80" style="-fx-alignment: CENTER;"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- ── Panel derecho: Formulario ─────────────────────────── -->
+        <ScrollPane fitToWidth="true" styleClass="form-scroll">
+            <VBox styleClass="form-panel" spacing="14">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+                <Label text="Detalle del Artículo" styleClass="form-section-title"/>
+                <Separator/>
+
+                <!-- Código -->
+                <VBox spacing="4">
+                    <Label text="Código *" styleClass="form-label"/>
+                    <TextField fx:id="txtCodigo"
+                               promptText="Ej. ART-001"
+                               styleClass="form-field"/>
+                </VBox>
+
+                <!-- Nombre -->
+                <VBox spacing="4">
+                    <Label text="Nombre *" styleClass="form-label"/>
+                    <TextField fx:id="txtNombre"
+                               promptText="Nombre del artículo"
+                               styleClass="form-field"/>
+                </VBox>
+
+                <!-- Descripción -->
+                <VBox spacing="4">
+                    <Label text="Descripción" styleClass="form-label"/>
+                    <TextArea fx:id="txtDescripcion"
+                              promptText="Descripción del artículo…"
+                              styleClass="form-field"
+                              prefRowCount="3"
+                              wrapText="true"/>
+                </VBox>
+
+                <!-- Precio Venta -->
+                <VBox spacing="4">
+                    <Label text="Precio de Venta (S/) *" styleClass="form-label"/>
+                    <TextField fx:id="txtPrecioVenta"
+                               promptText="0.00"
+                               styleClass="form-field"
+                               style="-fx-alignment: CENTER-RIGHT;"/>
+                </VBox>
+
+                <!-- Stock -->
+                <VBox spacing="4">
+                    <Label text="Stock" styleClass="form-label"/>
+                    <TextField fx:id="txtStock"
+                               promptText="0"
+                               styleClass="form-field"
+                               style="-fx-alignment: CENTER;"/>
+                </VBox>
+
+                <Separator/>
+
+                <!-- Estado -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <CheckBox fx:id="chkEstado" text="Artículo Activo" styleClass="form-check"/>
+                </HBox>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <!-- Nota campos obligatorios -->
+                <Label text="(*) Campos obligatorios" styleClass="form-hint"/>
+            </VBox>
+        </ScrollPane>
+
+    </SplitPane>
+
+    <!-- ════════════════════════════════════════════════ STATUS BAR -->
+    <HBox styleClass="status-bar" alignment="CENTER_LEFT" spacing="10">
+        <padding><Insets top="6" right="16" bottom="6" left="16"/></padding>
+
+        <Label fx:id="lblEstado" text="Listo." styleClass="status-label" HBox.hgrow="ALWAYS"/>
+        <ProgressIndicator fx:id="progressIndicator"
+                           styleClass="status-progress"
+                           prefWidth="18" prefHeight="18"
+                           visible="false" managed="false"/>
+    </HBox>
+
+</VBox>

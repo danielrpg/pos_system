@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.text.*?>
+
+<!--
+    MainView.fxml – Ventana raíz de la aplicación.
+
+    Estructura:
+    ┌──────────────────────────────────────────────────────┐
+    │  HEADER (barra superior con logo y usuario)          │
+    ├────────────┬─────────────────────────────────────────┤
+    │  NAV LEFT  │  contentArea (módulos cargados aquí)    │
+    │ (sidebar)  │                                         │
+    └────────────┴─────────────────────────────────────────┘
+
+    Controlador: com.tubase.ventasapp.view.MainViewController
+-->
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tubase.ventasapp.view.MainViewController"
+            fx:id="rootPane"
+            stylesheets="@/com/tubase/ventasapp/css/global.css">
+
+    <!-- ═══════════════════════════════════════════════════ HEADER TOP -->
+    <top>
+        <HBox styleClass="header-bar" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+
+            <!-- Logo / Título -->
+            <Label text="🛒" styleClass="header-icon"/>
+            <VBox>
+                <Label text="Sistema de Ventas" styleClass="header-title"/>
+                <Label text="e Inventario" styleClass="header-subtitle"/>
+            </VBox>
+
+            <!-- Espacio flexible -->
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Info del usuario -->
+            <VBox alignment="CENTER_RIGHT">
+                <Label fx:id="lblUsuario" text="Administrador" styleClass="header-user"/>
+                <Label fx:id="lblFecha"   text="01/01/2025 00:00" styleClass="header-date"/>
+            </VBox>
+        </HBox>
+    </top>
+
+    <!-- ══════════════════════════════════════════════════ SIDEBAR LEFT -->
+    <left>
+        <VBox styleClass="sidebar" spacing="4" minWidth="200">
+            <padding><Insets top="20" right="8" bottom="20" left="8"/></padding>
+
+            <Label text="MENÚ PRINCIPAL" styleClass="sidebar-section-label"/>
+
+            <Button fx:id="btnArticulos"  text="📦  Artículos"   maxWidth="Infinity"
+                    styleClass="nav-btn" onAction="#onArticulos"/>
+            <Button fx:id="btnCategorias" text="🏷️  Categorías"  maxWidth="Infinity"
+                    styleClass="nav-btn" onAction="#onCategorias"/>
+
+            <Separator/>
+            <Label text="TRANSACCIONES" styleClass="sidebar-section-label"/>
+
+            <Button fx:id="btnVentas"     text="💰  Ventas"      maxWidth="Infinity"
+                    styleClass="nav-btn" onAction="#onVentas"/>
+            <Button fx:id="btnIngresos"   text="📥  Ingresos"    maxWidth="Infinity"
+                    styleClass="nav-btn" onAction="#onIngresos"/>
+
+            <Separator/>
+            <Label text="ADMINISTRACIÓN" styleClass="sidebar-section-label"/>
+
+            <Button fx:id="btnClientes"   text="👥  Clientes"    maxWidth="Infinity"
+                    styleClass="nav-btn" onAction="#onClientes"/>
+            <Button fx:id="btnUsuarios"   text="🔐  Usuarios"    maxWidth="Infinity"
+                    styleClass="nav-btn" onAction="#onUsuarios"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <Separator/>
+
+            <Button fx:id="btnReportes"   text="📊  Reportes"    maxWidth="Infinity"
+                    styleClass="nav-btn" onAction="#onReportes"/>
+        </VBox>
+    </left>
+
+    <!-- ════════════════════════════════════════════════ AREA DE CONTENIDO -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area">
+            <!-- Las vistas de módulo se cargan aquí dinámicamente -->
+        </StackPane>
+    </center>
+
+</BorderPane>

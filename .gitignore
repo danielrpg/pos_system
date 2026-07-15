@@ -1,0 +1,34 @@
+# ─── Maven Build Output ──────────────────────────────────────────────────────
+target/
+
+# ─── IDE Files ───────────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.vscode/
+*.launch
+
+# ─── Base de datos SQLite (generada en runtime) ───────────────────────────────
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# ─── Logs ────────────────────────────────────────────────────────────────────
+logs/
+*.log
+
+# ─── OS Files ────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Archivos temporales ─────────────────────────────────────────────────────
+*.tmp
+*.bak
+*.swp
+*~
